@@ -96,12 +96,28 @@ def show_high_value_invoices(df, threshold):
         print(high_value[["Vendor", "Invoice Number", "Total", "Status"]])
 
 
+def show_sorted_invoices(df):
+    """Display invoices from highest to lowest value."""
+
+    sorted_df = df.sort_values(by="Total", ascending=False)
+
+    print("\nINVOICES SORTED BY VALUE")
+    print("=" * 40)
+
+    print(sorted_df[["Vendor", "Invoice Number", "Total", "Status"]])
+
+
 def main():
     invoices = create_invoice_data()
     df = pd.DataFrame(invoices)
 
     create_report(df)
-    show_high_value_invoices(df, 500)
+
+    threshold = float(input("\nEnter high-value invoice threshold: $"))
+    show_high_value_invoices(df, threshold)
+
+    show_sorted_invoices(df)
+
     export_csv(df)
 
 
