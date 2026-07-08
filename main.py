@@ -81,11 +81,27 @@ def export_csv(df):
     print(f"\nSuccessfully exported {len(df)} invoices to {output_file}")
 
 
+def show_high_value_invoices(df, threshold):
+    """Show invoices greater than or equal to a chosen amount."""
+
+    high_value = df[df["Total"] >= threshold]
+
+    print("\nHIGH VALUE INVOICES")
+    print("=" * 40)
+    print(f"Threshold: ${threshold:.2f}")
+
+    if high_value.empty:
+        print("No high-value invoices found.")
+    else:
+        print(high_value[["Vendor", "Invoice Number", "Total", "Status"]])
+
+
 def main():
     invoices = create_invoice_data()
     df = pd.DataFrame(invoices)
 
     create_report(df)
+    show_high_value_invoices(df, 500)
     export_csv(df)
 
 
